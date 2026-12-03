@@ -1,0 +1,20 @@
+services:
+  alm-backend-api:
+    build: .
+    container_name: treasurymind-api
+    command: uvicorn backend_api:app --host 0.0.0.0 --port 8000
+    ports:
+      - "8000:8000"
+    volumes:
+      - .:/app
+
+  alm-dashboard:
+    build: .
+    container_name: treasurymind-dashboard
+    command: streamlit run dashboard.py --server.port 8501 --server.address 0.0.0.0
+    ports:
+      - "8501:8501"
+    volumes:
+      - .:/app
+    depends_on:
+      - alm-backend-api

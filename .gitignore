@@ -1,0 +1,12 @@
+@"
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+venc/
+.venv/
+*.db
+*.sqlite3
+.pytest_cache/
+.env
+"@ | Out-File -FilePath .gitignore -Encoding utf8
